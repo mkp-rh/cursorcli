@@ -10,7 +10,7 @@ fi
 
 if podman container exists cursorcli; then
     IS_RUNNING=$(podman container inspect -f '{{.State.Running}}' cursorcli)
-    if [$IS_RUNNING == "true"]; then
+    if [ "$IS_RUNNING" == "true" ]; then
         podman attach cursorcli
     else
         podman start -a -i cursorcli

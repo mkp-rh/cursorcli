@@ -10,7 +10,7 @@ RUN apt-get update && apt-get install -y \
     linux-headers-generic clang libssl-dev libcap-ng-utils libcap-ng-dev autoconf \
     libtool socat iperf3 hostname gdb patch cscope wget tcpdump \
     linux-tools-generic libnuma-dev pciutils net-tools ncat tmux \
-    libpcap-dev libbpf-dev \
+    libpcap-dev libbpf-dev bear \
     && rm -rf /var/lib/apt/lists/*
 
 RUN curl -fsS https://cursor.com/install | bash
