@@ -1,0 +1,26 @@
+FROM docker.io/library/ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y \
+    curl \
+    git \
+    ca-certificates \
+    python3-pip ninja-build make automake gcc g++ \
+    linux-headers-generic clang libssl-dev libcap-ng-utils libcap-ng-dev autoconf \
+    libtool socat iperf3 hostname gdb patch cscope wget tcpdump \
+    linux-tools-generic libnuma-dev pciutils net-tools ncat tmux \
+    libpcap-dev libbpf-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN curl -fsS https://cursor.com/install | bash
+
+ENV PATH="/root/.local/bin:${PATH}"
+
+WORKDIR /app
+
+RUN mkdir -p /root/.cursor/projects/app/ && \
+    echo '{"trustedAt": "2025-12-11T17:35:24.488Z", "workspacePath": "/app"}' \
+        > /root/.cursor/projects/app/.workspace-trusted
+
+ENTRYPOINT /root/.local/bin/cursor-agent --model sonnet-4.5-thinking
