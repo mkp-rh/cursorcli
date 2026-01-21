@@ -1,4 +1,4 @@
-FROM docker.io/library/ubuntu:22.04
+FROM docker.io/library/ubuntu:25.04
 
 ENV DEBIAN_FRONTEND=noninteractive
 
@@ -10,7 +10,8 @@ RUN apt-get update && apt-get install -y \
     linux-headers-generic clang libssl-dev libcap-ng-utils libcap-ng-dev autoconf \
     libtool socat iperf3 hostname gdb patch cscope wget tcpdump \
     linux-tools-generic libnuma-dev pciutils net-tools ncat tmux \
-    libpcap-dev libbpf-dev bear \
+    libpcap-dev libbpf-dev bear nodejs npm libfuse2t64 ripgrep \
+    && curl -LsSf https://astral.sh/uv/install.sh | sh \
     && rm -rf /var/lib/apt/lists/*
 
 RUN curl -fsS https://cursor.com/install | bash
@@ -22,5 +23,9 @@ WORKDIR /app
 RUN mkdir -p /root/.cursor/projects/app/ && \
     echo '{"trustedAt": "2025-12-11T17:35:24.488Z", "workspacePath": "/app"}' \
         > /root/.cursor/projects/app/.workspace-trusted
+RUN uvx mcp-atlassian --help >/dev/null
 
-ENTRYPOINT /root/.local/bin/cursor-agent --model sonnet-4.5-thinking
+COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
+
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
